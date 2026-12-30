@@ -1,0 +1,50 @@
+@font-face{font-family:vt;src:url(vt.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#182129,#07090c 78%);min-height:100vh;color:#afbfcb;font:16px vt,monospace;letter-spacing:1px}
+header,nav,#controls,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding:10px 3%;border-bottom:1px solid #39424b;margin-bottom:2vh}
+strong{font-size:27px;color:#eee;letter-spacing:4px}small{color:#ffae66}nav{margin-left:auto}
+button,input,select{font:inherit;color:inherit;background:none;border:1px solid #455363;padding:.28em .55em;cursor:pointer;letter-spacing:inherit;text-transform:uppercase}
+button:hover,button:focus-visible,.on{background:#193749;color:#90e6ff;border-color:#76cced}
+main{width:min(95vw,102vh,1000px);margin:auto;padding:2.4%;padding-bottom:0;border-radius:26px;background:linear-gradient(150deg,#988f7e,#5b554c 55%,#746f64);box-shadow:inset 0 3px 4px #fff5,inset 0 -6px 6px #0009,0 10px 24px #000;container-type:inline-size}
+#screen{position:relative;background:radial-gradient(#071c32,#020811);border-radius:5% / 7%;overflow:hidden;box-shadow:0 0 0 9px #231f1c,0 0 0 12px #49423b,inset 0 0 4cqw black;aspect-ratio:4/3;color:#87dcff;font:3.45cqw/1 vt,monospace;text-shadow:0 0 .24em #399bff;letter-spacing:.025em}
+#screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0005 2px 3px),radial-gradient(ellipse at 30% 0%,#b0eaff14,transparent 55%);opacity:var(--crt,.75)}
+footer{height:6cqw;color:#211f1a;font: bold 1.4cqw monospace;padding-top:1cqw}
+footer b{font:italic bold 2.7cqw sans-serif;letter-spacing:.2em}footer span{margin:auto;letter-spacing:.5em}i{width:1cqw;height:1cqw;border-radius:100%;background:#fd5;box-shadow:0 0 6px orange}
+#controls{justify-content:center;padding:2vh 2%;max-width:1200px;margin:auto}
+.term{position:absolute;inset:6%;white-space:pre-wrap;overflow:auto}
+.center{text-align:center}.pair{display:flex;height:24cqw;gap:5%;margin:2cqw 0}.pair canvas{width:47%;height:100%}
+#screen button{border:none;text-shadow:inherit;padding:.12em .3em}
+#screen button:hover,#screen button:focus-visible{background:#86dfff;color:#041222;text-shadow:none}
+form{display:flex;align-items:center;white-space:pre}
+form input{outline:none;border:none;padding:0;caret-color:transparent;max-width:70%;cursor:text}
+.cursor{background:currentColor;width:.52em;height:.9em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.wall{width:min(97vw,150vh);background:#222932;padding:1.6%;border-radius:8px}
+.wall #screen{aspect-ratio:16/9;border-radius:0;background:#06090f;box-shadow:none;font-size:2cqw}
+.wall footer,.bare footer{display:none}
+.bare{background:none;box-shadow:none;padding:0}
+.bare #screen{border-radius:0;box-shadow:none}
+.grid{display:grid;height:100%;grid-template-columns:24% 50% 24%;grid-template-rows:62% 35%;gap:3% 1%;padding:1%}
+.panel{position:relative;border:1px solid #b1cce3;box-shadow:0 0 5px #7899ae,inset 0 0 12px #123;background:#030a13;overflow:hidden;font-size:1.65cqw;white-space:pre-line;padding:1cqw;cursor:zoom-in}
+.panel canvas,.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.label{position:absolute;left:4%;bottom:3%;background:#020a13d9}
+.zoom{position:absolute;inset:1%;z-index:3;font-size:3cqw;padding:4%;cursor:zoom-out}
+.amber{color:#ffaf69;text-shadow:0 0 6px #e75}
+.map{height:31cqw;position:relative}
+.board{position:absolute;inset:6%;aspect-ratio:1;margin:auto;max-height:88%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);background:#82b5ed;gap:3%;box-shadow:0 0 8px #48f4}
+#screen .board button{background:#061122;padding:0;display:grid;place-items:center}
+.board button:hover{box-shadow:inset 0 0 14px #479}
+.board svg{width:84%;height:84%;stroke:#90c3fc;stroke-width:10;fill:none;filter:drop-shadow(0 0 3px #68e)}
+dialog{background:#101820;border:1px solid #7295ab;color:#bcdef6;font:20px vt;line-height:2}dialog::backdrop{background:#000a}
+@media(max-width:720px){header,nav,#controls{justify-content:center;margin:auto;font-size:15px;gap:4px}main{margin-top:5vh;padding:4% 4% 1%}.wall{margin-top:3vh}#screen{box-shadow:0 0 0 5px #222}#controls{margin-top:3vh}button{min-height:32px}#screen button{min-height:0}}
+.wall{width:min(97vw,134vh)}
+form{position:relative}
+form input{min-width:1px}
+.pair{height:20cqw}
+.panel{font-size:1.85cqw}
+.panel.zoom{font-size:3cqw}
+.board{height:88%}
+#screen .board button{min-width:0;min-height:0;overflow:hidden}
+.board svg{height:100%}
+@media(max-width:720px){.wall{width:100%}#controls button{font-size:18px}}
